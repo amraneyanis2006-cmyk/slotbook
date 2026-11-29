@@ -1,0 +1,16 @@
+===== GREEN — Issue #85 (D-08) — commit 9ccbc21 — 2026-11-29T14:28:15Z
+$ cd server && npx vitest run tests/unit/notificationRules.test.ts
+ ✓ tests/unit/notificationRules.test.ts (2 tests) 16ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+$ cd server && npx vitest run   (whole server suite)
+ Test Files  32 passed (32)
+      Tests  109 passed (109)
+
+$ cd client && npx vitest run
+ Test Files  14 passed (14)
+      Tests  21 passed (21)
+
+$ bash scripts/release-check.sh
+Result: **PASS**
