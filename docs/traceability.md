@@ -200,7 +200,7 @@ below has a test ID found in its files and that no test is skipped.
 | AC-73 | FR-19, BR-18 | F-14 | 3 | API-51 | `server/tests/api/templates.api.test.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #78 |
 | AC-74 | FR-19 | F-14 | 3 | API-52 | `server/tests/api/templates.api.test.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #78 |
 | AC-75 | FR-19 | F-14 | 3 | UI-13, E2E-17 | `client/tests/TemplatesPage.test.tsx`<br>`e2e/sprint3-templates.spec.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #78 |
-| AC-76 | FR-21 | F-16 | 3 | UNIT-17, API-53 | `server/tests/unit/notificationRules.test.ts`<br>`server/tests/api/notifications.api.test.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #79 |
+| AC-76 | FR-21 | F-16 | 3 | UNIT-17, API-53, UNIT-19 | `server/tests/unit/notificationRules.test.ts`<br>`server/tests/api/notifications.api.test.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #79 |
 | AC-77 | FR-21 | F-16 | 3 | API-54 | `server/tests/api/notifications.api.test.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #79 |
 | AC-78 | FR-21 | F-16 | 3 | UI-14, E2E-18 | `client/tests/NotificationsPage.test.tsx`<br>`e2e/sprint3-notifications.spec.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #79 |
 | AC-79 | BR-19 | F-17 | 3 | UNIT-18 | `server/tests/unit/bookingRules.test.ts` | PASS | v1.0.0 `cdaf24f`, CI 45765183949 | PR #77 |

@@ -15,7 +15,10 @@ export function notificationFor(change: Change, booking: BookingInfo, actor: Act
   if (actor.role !== 'STAFF' || actor.id === booking.customerId) return null;
   const head = `Your booking ${booking.reference} on ${formatBangkok(booking.startAt)}`;
   if (change.to === 'CANCELLED') {
-    return { userId: booking.customerId, message: `${head} was cancelled by ${actor.name}${change.reason ? `: ${change.reason}` : ''}.` };
+    const reason = change.reason?.trim();
+    // D-08: a reason that already ends with . ! or ? keeps its own punctuation (no "..").
+    const tail = reason ? `: ${reason}${/[.!?]$/.test(reason) ? '' : '.'}` : '.';
+    return { userId: booking.customerId, message: `${head} was cancelled by ${actor.name}${tail}` };
   }
   const label = OUTCOME_LABEL[change.to];
   return label ? { userId: booking.customerId, message: `${head} was recorded as ${label}.` } : null;
