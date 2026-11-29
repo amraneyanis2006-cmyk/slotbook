@@ -1,0 +1,24 @@
+===== RED — Issue #85 (D-08) — commit 0141531 — 2026-11-29T14:26:39Z
+$ cd server && npx vitest run tests/unit/notificationRules.test.ts
+ RUN  v3.2.7 /home/claude/slotbook/server
+ ❯ tests/unit/notificationRules.test.ts (2 tests | 1 failed) 25ms
+   ✓ notificationFor (F-16 §2) > UNIT-17: null for the customer's own changes; the §1 messages for staff cancellations and outcomes 15ms
+   × notificationFor — reason punctuation (D-08, Issue #85) > UNIT-19 (D-08): a reason that already ends with ".", "!" or "?" gets no second full stop; spaces at the end are ignored 9ms
+     → expected 'Your booking BK-2031-000051 on Tue 6 …' to be 'Your booking BK-2031-000051 on Tue 6 …' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/notificationRules.test.ts > notificationFor — reason punctuation (D-08, Issue #85) > UNIT-19 (D-08): a reason that already ends with ".", "!" or "?" gets no second full stop; spaces at the end are ignored
+AssertionError: expected 'Your booking BK-2031-000051 on Tue 6 …' to be 'Your booking BK-2031-000051 on Tue 6 …' // Object.is equality
+Expected: "Your booking BK-2031-000051 on Tue 6 May 2031, 10:30 was cancelled by Anan Wong: Staff illness."
+Received: "Your booking BK-2031-000051 on Tue 6 May 2031, 10:30 was cancelled by Anan Wong: Staff illness.."
+ ❯ tests/unit/notificationRules.test.ts:25:35
+     23|   it('UNIT-19 (D-08): a reason that already ends with ".", "!" or "?" …
+     24|     const msg = (reason: string) => notificationFor({ to: 'CANCELLED',…
+     25|     expect(msg('Staff illness.')).toBe('Your booking BK-2031-000051 on…
+       |                                   ^
+     26|     expect(msg('Office closed!')).toBe('Your booking BK-2031-000051 on…
+     27|     expect(msg('Moved to Friday?')).toMatch(/: Moved to Friday\?$/);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  21:26:40
+   Duration  1.69s (transform 88ms, setup 0ms, collect 18ms, tests 25ms, environment 0ms, prepare 67ms)

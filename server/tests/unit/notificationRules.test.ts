@@ -18,3 +18,14 @@ describe('notificationFor (F-16 §2)', () => {
     expect(notificationFor({ to: 'BOOKED', reason: null }, booking, anan)).toBeNull();
   });
 });
+
+describe('notificationFor — reason punctuation (D-08, Issue #85)', () => {
+  it('UNIT-19 (D-08): a reason that already ends with ".", "!" or "?" gets no second full stop; spaces at the end are ignored', () => {
+    const msg = (reason: string) => notificationFor({ to: 'CANCELLED', reason }, booking, anan)?.message;
+    expect(msg('Staff illness.')).toBe('Your booking BK-2031-000051 on Tue 6 May 2031, 10:30 was cancelled by Anan Wong: Staff illness.');
+    expect(msg('Office closed!')).toBe('Your booking BK-2031-000051 on Tue 6 May 2031, 10:30 was cancelled by Anan Wong: Office closed!');
+    expect(msg('Moved to Friday?')).toMatch(/: Moved to Friday\?$/);
+    expect(msg('Staff illness.  ')).toMatch(/: Staff illness\.$/);
+    expect(msg('Staff illness')).toMatch(/: Staff illness\.$/);
+  });
+});
